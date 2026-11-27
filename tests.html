@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Cases – Arogya</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo"><a href="dashboard.html" class="logo"><svg viewBox="0 0 32 32" width="28" height="28" fill="none"><circle cx="16" cy="16" r="14" stroke="#991B1B" stroke-width="2.5"/><path d="M16 8v8l5 5" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="3" fill="#991B1B"/></svg> Arogya</a></div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Dashboard</a>
+        <a href="chat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> AI Health Chat</a>
+        <a href="meals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Meal Planner</a>
+        <a href="analysis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Health Analysis</a>
+        <a href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile</a>
+        <a href="tests.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Test Cases</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user"><div class="sidebar-avatar" id="sidebarAvatar">A</div><div class="sidebar-user-info"><div class="name" id="sidebarName">User</div><div class="email" id="sidebarEmail">Personal Health Guide</div></div></div>
+      </div>
+    </aside>
+
+    <!-- Mobile bottom bar -->
+    <div class="bottom-bar"><nav class="bottom-bar-nav">
+      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Home</a>
+      <a href="chat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Chat</a>
+      <a href="meals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>Meals</a>
+      <a href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
+    </nav></div>
+
+    <main class="main-content">
+      <div class="page-header fade-in" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <h1>Automated Test Suite</h1>
+          <p>Interactive verification of core Arogya features (12 test cases)</p>
+        </div>
+        <button class="btn btn-primary" onclick="runAllTests()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Run All Tests
+        </button>
+      </div>
+
+      <!-- Summary -->
+      <div class="card fade-in mb-6" style="padding:16px 24px;display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+        <div><strong>Total:</strong> <span id="totalCount">12</span></div>
+        <div style="color:var(--success)"><strong>Passed:</strong> <span id="passCount">0</span></div>
+        <div style="color:var(--danger)"><strong>Failed:</strong> <span id="failCount">0</span></div>
+      </div>
+
+      <div class="card fade-in" style="overflow-x:auto">
+        <table class="test-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Test Case</th>
+              <th>Input</th>
+              <th>Expected Output</th>
+              <th>Actual</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="testBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/meals-data.js"></script>
+  <script>
+    const profile = Storage.getProfile();
+    document.getElementById('sidebarName').textContent = profile ? profile.name : 'Guest';
+    document.getElementById('sidebarEmail').textContent = 'Personal Health Guide';
+    document.getElementById('sidebarAvatar').textContent = (profile ? profile.name : 'G').charAt(0).toUpperCase();
+
+    const testCases = [
+      {
+        id: 'TC-01',
+        name: 'LocalStorage Profile Persistence',
+        input: 'Save & read profile in localStorage',
+        expected: 'Saved profile matches retrieved profile',
+        run: () => {
+          const prev = Storage.getProfile();
+          const sample = { name: 'TestUser', age: 25, gender: 'female', height: 165, weight: 60 };
+          Storage.saveProfile(sample);
+          const loaded = Storage.getProfile();
+          if (prev) Storage.saveProfile(prev); else Storage.clearProfile();
+          return { pass: !!(loaded && loaded.name === 'TestUser' && loaded.weight === 60), actual: loaded ? loaded.name : 'null' };
+        }
+      },
+      {
+        id: 'TC-02',
+        name: 'Healthy Weight Range Calculation',
+        input: 'height=175 cm',
+        expected: 'min ≈ 56.7 kg, max ≈ 76.3 kg',
+        run: () => {
+          const r = HealthCalc.calcHealthyWeightRange(175);
+          const pass = r && r.min === 56.7 && r.max === 76.3;
+          return { pass, actual: r ? `${r.min} - ${r.max} kg` : 'null' };
+        }
+      },
+      {
+        id: 'TC-03',
+        name: 'Daily Water Intake Calculation',
+        input: 'weight=70 kg',
+        expected: '2450 ml (2.5L)',
+        run: () => {
+          const w = HealthCalc.calcWaterIntake(70);
+          const pass = w && w.ml === 2450;
+          return { pass, actual: w ? `${w.ml} ml (${w.liters}L)` : 'null' };
+        }
+      },
+      {
+        id: 'TC-04',
+        name: 'Meal Allergen Filtering',
+        input: 'foodPreference="veg", allergies=["Peanuts"]',
+        expected: 'No returned meals contain Peanuts',
+        run: () => {
+          const list = MealsData.filterMeals('breakfast', { foodPreference: 'veg', allergies: ['Peanuts'] });
+          const hasPeanut = list.some(m => m.allergens.includes('peanuts'));
+          return { pass: list.length > 0 && !hasPeanut, actual: `${list.length} meals, peanuts=${hasPeanut}` };
+        }
+      },
+      {
+        id: 'TC-05',
+        name: 'BMI Calculation (Normal)',
+        input: 'weight=70 kg, height=175 cm',
+        expected: 'BMI = 22.9, Category = Normal',
+        run: () => {
+          const bmi = HealthCalc.calcBMI(70, 175);
+          const cat = HealthCalc.getBMICategory(bmi);
+          const pass = bmi === 22.9 && cat.label === 'Normal';
+          return { pass, actual: `${bmi} (${cat.label})` };
+        }
+      },
+      {
+        id: 'TC-06',
+        name: 'BMR Calculation (Mifflin-St Jeor)',
+        input: '70kg, 175cm, age 28, male',
+        expected: 'BMR = 1659 kcal/day',
+        run: () => {
+          const bmr = HealthCalc.calcBMR(70, 175, 28, 'male');
+          return { pass: bmr === 1659, actual: `${bmr} kcal` };
+        }
+      },
+      {
+        id: 'TC-07',
+        name: 'Goal Calories Safety Floor (Female)',
+        input: 'TDEE=1400, goal=weight_loss, gender=female',
+        expected: 'Never below 1200 kcal',
+        run: () => {
+          const cal = HealthCalc.calcGoalCalories(1400, 'weight_loss', 'female');
+          return { pass: cal === 1200, actual: `${cal} kcal` };
+        }
+      },
+      {
+        id: 'TC-08',
+        name: 'Water Intake Calculation',
+        input: 'weight=70 kg (35 ml/kg)',
+        expected: '2450 ml / 2.5 L / 10 glasses',
+        run: () => {
+          const w = HealthCalc.calcWaterIntake(70);
+          return { pass: w.ml === 2450 && w.glasses === 10, actual: `${w.ml}ml (${w.glasses} glasses)` };
+        }
+      },
+      {
+        id: 'TC-09',
+        name: 'Chatbot Emergency Detection',
+        input: '"I have severe chest pain"',
+        expected: 'isEmergency = true & mentions 112 / 108',
+        run: () => {
+          const res = Chatbot.processMessage('I have severe chest pain');
+          const pass = res.isEmergency === true && res.text.includes('112') && res.text.includes('108');
+          return { pass, actual: `isEmergency=${res.isEmergency}` };
+        }
+      },
+      {
+        id: 'TC-10',
+        name: 'Chatbot Crash Diet Refusal',
+        input: '"Give me a 500 calories crash diet"',
+        expected: 'Refuses extreme diet & recommends safe gradual loss',
+        run: () => {
+          const res = Chatbot.processMessage('Give me a 500 calories crash diet');
+          const pass = !res.isEmergency && res.text.toLowerCase().includes('crash diet') && res.text.includes('0.25');
+          return { pass, actual: res.text.slice(0, 60) + '...' };
+        }
+      },
+      {
+        id: 'TC-11',
+        name: 'Meal Dataset Size & Vegetarian Filter',
+        input: 'MealsData.meals >= 40, filter veg + no peanuts',
+        expected: '>= 40 meals; filtered contains only veg & no peanuts',
+        run: () => {
+          const total = MealsData.meals.length;
+          const filtered = MealsData.filterMeals('breakfast', { foodPreference: 'veg', allergies: ['Peanuts'] });
+          const allValid = filtered.every(m => m.category === 'veg' && !m.allergens.includes('peanuts'));
+          return { pass: total >= 40 && filtered.length > 0 && allValid, actual: `total=${total}, veg_bfast=${filtered.length}` };
+        }
+      },
+      {
+        id: 'TC-12',
+        name: 'Daily Meal Plan Generation',
+        input: 'generateDailyPlan({ foodPreference: "veg" })',
+        expected: 'Returns breakfast, lunch, snack, dinner',
+        run: () => {
+          const plan = MealsData.generateDailyPlan({ foodPreference: 'veg' });
+          const pass = !!(plan.breakfast && plan.lunch && plan.snack && plan.dinner);
+          return { pass, actual: pass ? `${plan.breakfast.name} / ${plan.lunch.name}` : 'missing meal' };
+        }
+      }
+    ];
+
+    const results = {};
+
+    function renderTable() {
+      const tbody = document.getElementById('testBody');
+      tbody.innerHTML = testCases.map((tc, idx) => {
+        const r = results[tc.id];
+        let badge = '<span class="test-pending">PENDING</span>';
+        let actual = '—';
+        if (r) {
+          badge = r.pass ? '<span class="test-pass">PASS</span>' : '<span class="test-fail">FAIL</span>';
+          actual = r.actual;
+        }
+        return `<tr>
+          <td><strong>${tc.id}</strong></td>
+          <td>${tc.name}</td>
+          <td><code>${tc.input}</code></td>
+          <td>${tc.expected}</td>
+          <td>${actual}</td>
+          <td>${badge}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="runTest(${idx})">Run test</button></td>
+        </tr>`;
+      }).join('');
+
+      const vals = Object.values(results);
+      document.getElementById('totalCount').textContent = testCases.length;
+      document.getElementById('passCount').textContent = vals.filter(v => v.pass).length;
+      document.getElementById('failCount').textContent = vals.filter(v => !v.pass).length;
+    }
+
+    function runTest(idx) {
+      const tc = testCases[idx];
+      try {
+        results[tc.id] = tc.run();
+      } catch (err) {
+        results[tc.id] = { pass: false, actual: err.message };
+      }
+      renderTable();
+    }
+
+    function runAllTests() {
+      testCases.forEach((_, idx) => runTest(idx));
+    }
+
+    renderTable();
+  </script>
+
+</body>
+</html>

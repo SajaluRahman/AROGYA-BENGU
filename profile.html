@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Settings – Arogya</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo"><a href="dashboard.html" class="logo"><svg viewBox="0 0 32 32" width="28" height="28" fill="none"><circle cx="16" cy="16" r="14" stroke="#991B1B" stroke-width="2.5"/><path d="M16 8v8l5 5" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="3" fill="#991B1B"/></svg> Arogya</a></div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Dashboard</a>
+        <a href="chat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> AI Health Chat</a>
+        <a href="meals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Meal Planner</a>
+        <a href="analysis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Health Analysis</a>
+        <a href="profile.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user"><div class="sidebar-avatar" id="sidebarAvatar">A</div><div class="sidebar-user-info"><div class="name" id="sidebarName">User</div><div class="email" id="sidebarEmail">Personal Health Guide</div></div></div>
+      </div>
+    </aside>
+
+    <!-- Mobile bottom bar -->
+    <div class="bottom-bar"><nav class="bottom-bar-nav">
+      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Home</a>
+      <a href="chat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Chat</a>
+      <a href="meals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>Meals</a>
+      <a href="profile.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
+    </nav></div>
+
+    <main class="main-content">
+      <div class="page-header fade-in">
+        <h1>Profile &amp; Settings</h1>
+        <p>Manage your health details, account security, and data</p>
+      </div>
+
+      <div class="profile-sections">
+        <!-- Health Profile -->
+        <div class="card profile-card fade-in">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Health Details
+          </h3>
+          <div id="profileMsg" class="form-message"></div>
+          <div class="profile-grid">
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input type="text" id="p-name" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Age</label>
+              <input type="number" id="p-age" class="form-input" min="10" max="120">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Gender</label>
+              <select id="p-gender" class="form-select">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Height (cm)</label>
+              <input type="number" id="p-height" class="form-input" min="100" max="250">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Weight (kg)</label>
+              <input type="number" id="p-weight" class="form-input" step="0.1" min="20" max="300">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Activity Level</label>
+              <select id="p-activity" class="form-select">
+                <option value="sedentary">Sedentary</option>
+                <option value="light">Lightly active</option>
+                <option value="moderate">Moderately active</option>
+                <option value="active">Very active</option>
+                <option value="very_active">Extra active</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Health Goal</label>
+              <select id="p-goal" class="form-select">
+                <option value="weight_loss">Weight Loss</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="muscle_gain">Muscle Gain</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Food Preference</label>
+              <select id="p-food" class="form-select">
+                <option value="veg">Vegetarian</option>
+                <option value="non-veg">Non-Vegetarian</option>
+                <option value="eggetarian">Eggetarian</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Allergies (press Enter to add)</label>
+            <div class="tag-input-container" id="allergiesContainer">
+              <input type="text" id="allergiesInput" placeholder="Add allergy...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dietary Restrictions (press Enter to add)</label>
+            <div class="tag-input-container" id="restrictionsContainer">
+              <input type="text" id="restrictionsInput" placeholder="Add restriction...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ingredients at Home (press Enter to add)</label>
+            <div class="tag-input-container" id="ingredientsContainer">
+              <input type="text" id="ingredientsInput" placeholder="Add ingredient...">
+            </div>
+          </div>
+
+          <button class="btn btn-primary" onclick="saveHealthProfile()">Save Changes</button>
+        </div>
+
+        <!-- Data & Privacy -->
+        <div class="card profile-card fade-in fade-in-delay-1">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Data &amp; Privacy
+          </h3>
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:20px">
+            All your data is stored locally on this device in browser <code>localStorage</code>. We never send your personal information to any server.
+          </p>
+          <div class="profile-actions">
+            <button class="btn btn-outline" onclick="exportData()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export My Data (JSON)
+            </button>
+            <button class="btn btn-danger" onclick="confirmDelete()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+              Reset All Data
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:40px;font-style:italic">
+        Arogya provides general health education, not medical advice.
+      </p>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/storage.js"></script>
+  <script>
+    const profile = Storage.requireProfile();
+    if (!profile) throw new Error('Profile required');
+
+    document.getElementById('sidebarName').textContent = profile.name;
+    document.getElementById('sidebarEmail').textContent = 'Personal Health Guide';
+    document.getElementById('sidebarAvatar').textContent = profile.name.charAt(0).toUpperCase();
+
+    // Populate fields
+    document.getElementById('p-name').value = profile.name || '';
+    document.getElementById('p-age').value = profile.age || '';
+    document.getElementById('p-gender').value = profile.gender || 'male';
+    document.getElementById('p-height').value = profile.height || '';
+    document.getElementById('p-weight').value = profile.weight || '';
+    document.getElementById('p-activity').value = profile.activityLevel || 'moderate';
+    document.getElementById('p-goal').value = profile.goal || 'maintenance';
+    document.getElementById('p-food').value = profile.foodPreference || 'non-veg';
+
+    const tagData = {
+      allergies: [...(profile.allergies || [])],
+      restrictions: [...(profile.dietaryRestrictions || [])],
+      ingredients: [...(profile.ingredientsAtHome || [])]
+    };
+
+    function renderTags(type) {
+      const container = document.getElementById(type + 'Container');
+      const input = container.querySelector('input');
+      container.querySelectorAll('.tag').forEach(t => t.remove());
+      tagData[type].forEach((tag, i) => {
+        const el = document.createElement('span');
+        el.className = 'tag';
+        el.innerHTML = `${tag} <span class="tag-remove" onclick="removeTag('${type}',${i})">&times;</span>`;
+        container.insertBefore(el, input);
+      });
+    }
+
+    function removeTag(type, idx) {
+      tagData[type].splice(idx, 1);
+      renderTags(type);
+    }
+
+    ['allergies', 'restrictions', 'ingredients'].forEach(type => {
+      const input = document.getElementById(type + 'Input');
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const val = input.value.trim();
+          if (val && !tagData[type].includes(val)) {
+            tagData[type].push(val);
+            renderTags(type);
+          }
+          input.value = '';
+        }
+      });
+      renderTags(type);
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function saveHealthProfile() {
+      const msgEl = document.getElementById('profileMsg');
+      const name = document.getElementById('p-name').value.trim();
+      const age = parseInt(document.getElementById('p-age').value);
+      const height = parseFloat(document.getElementById('p-height').value);
+      const weight = parseFloat(document.getElementById('p-weight').value);
+
+      if (!name || !age || !height || !weight) {
+        msgEl.textContent = 'Please fill in all required fields.';
+        msgEl.className = 'form-message error';
+        return;
+      }
+
+      const updated = {
+        ...profile,
+        name,
+        age,
+        gender: document.getElementById('p-gender').value,
+        height,
+        weight,
+        activityLevel: document.getElementById('p-activity').value,
+        goal: document.getElementById('p-goal').value,
+        foodPreference: document.getElementById('p-food').value,
+        allergies: tagData.allergies,
+        dietaryRestrictions: tagData.restrictions,
+        ingredientsAtHome: tagData.ingredients
+      };
+
+      Storage.saveProfile(updated);
+      document.getElementById('sidebarName').textContent = name;
+      document.getElementById('sidebarAvatar').textContent = name.charAt(0).toUpperCase();
+      msgEl.textContent = 'Health profile updated successfully!';
+      msgEl.className = 'form-message success';
+      showToast('Profile saved!');
+    }
+
+    function exportData() {
+      const data = Storage.exportAll();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `arogya-health-data-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data exported!');
+    }
+
+    function confirmDelete() {
+      if (confirm('Are you sure you want to delete your account and all health data? This cannot be undone.')) {
+        Storage.deleteAccount();
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+
+</body>
+</html>

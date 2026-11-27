@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Profile – Arogya</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="onboarding-layout">
+    <div class="onboarding-box fade-in">
+      <div class="onboarding-header">
+        <div class="logo" style="justify-content:center;margin-bottom:16px">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none"><circle cx="16" cy="16" r="14" stroke="#991B1B" stroke-width="2.5"/><path d="M16 8v8l5 5" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="3" fill="#991B1B"/></svg>
+          Arogya
+        </div>
+        <h1>Let's set up your health profile</h1>
+        <p>This helps us personalize your experience. You can edit these details anytime.</p>
+      </div>
+
+      <!-- Progress -->
+      <div class="onboarding-progress">
+        <div class="onboarding-steps-indicator">
+          <div class="step-dot active" data-step="1"></div>
+          <div class="step-dot" data-step="2"></div>
+          <div class="step-dot" data-step="3"></div>
+          <div class="step-dot" data-step="4"></div>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progressBar" style="width:25%"></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:32px">
+        <!-- Step 1: Basic Info -->
+        <div class="onboarding-step active" data-step="1">
+          <h3 style="margin-bottom:20px">Basic Information</h3>
+          <div class="profile-grid">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input type="text" id="ob-name" class="form-input" placeholder="Full name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Age</label>
+              <input type="number" id="ob-age" class="form-input" placeholder="e.g. 25" min="10" max="120">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Gender</label>
+              <select id="ob-gender" class="form-select">
+                <option value="">Select gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Height (cm)</label>
+              <input type="number" id="ob-height" class="form-input" placeholder="e.g. 170" min="100" max="250">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Weight (kg)</label>
+              <input type="number" id="ob-weight" class="form-input" placeholder="e.g. 70" min="20" max="300">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Activity Level</label>
+              <select id="ob-activity" class="form-select">
+                <option value="sedentary">Sedentary (little/no exercise)</option>
+                <option value="light">Lightly active (1-3 days/week)</option>
+                <option value="moderate" selected>Moderately active (3-5 days/week)</option>
+                <option value="active">Very active (6-7 days/week)</option>
+                <option value="very_active">Extra active (athlete)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Goals & Food -->
+        <div class="onboarding-step" data-step="2">
+          <h3 style="margin-bottom:20px">Goals &amp; Food Preferences</h3>
+          <div class="form-group">
+            <label class="form-label">Your Health Goal</label>
+            <select id="ob-goal" class="form-select">
+              <option value="weight_loss">Weight Loss</option>
+              <option value="maintenance">Weight Maintenance</option>
+              <option value="muscle_gain">Muscle Gain</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Food Preference</label>
+            <select id="ob-food" class="form-select">
+              <option value="veg">Vegetarian</option>
+              <option value="non-veg">Non-Vegetarian</option>
+              <option value="eggetarian">Eggetarian</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 3: Allergies & Restrictions -->
+        <div class="onboarding-step" data-step="3">
+          <h3 style="margin-bottom:20px">Allergies &amp; Dietary Restrictions</h3>
+          <div class="form-group">
+            <label class="form-label">Allergies (press Enter to add)</label>
+            <div class="tag-input-container" id="allergiesContainer">
+              <input type="text" id="allergiesInput" placeholder="e.g. Peanuts, Gluten, Dairy...">
+            </div>
+            <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap" id="allergyPresets">
+              <span class="chip" onclick="addPresetTag('allergies','Peanuts')">Peanuts</span>
+              <span class="chip" onclick="addPresetTag('allergies','Gluten')">Gluten</span>
+              <span class="chip" onclick="addPresetTag('allergies','Dairy')">Dairy</span>
+              <span class="chip" onclick="addPresetTag('allergies','Shellfish')">Shellfish</span>
+              <span class="chip" onclick="addPresetTag('allergies','Soy')">Soy</span>
+              <span class="chip" onclick="addPresetTag('allergies','Nuts')">Nuts</span>
+              <span class="chip" onclick="addPresetTag('allergies','Eggs')">Eggs</span>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:20px">
+            <label class="form-label">Dietary Restrictions (press Enter to add)</label>
+            <div class="tag-input-container" id="restrictionsContainer">
+              <input type="text" id="restrictionsInput" placeholder="e.g. Low sugar, No red meat...">
+            </div>
+            <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+              <span class="chip" onclick="addPresetTag('restrictions','Low sugar')">Low sugar</span>
+              <span class="chip" onclick="addPresetTag('restrictions','Low sodium')">Low sodium</span>
+              <span class="chip" onclick="addPresetTag('restrictions','No red meat')">No red meat</span>
+              <span class="chip" onclick="addPresetTag('restrictions','Low carb')">Low carb</span>
+              <span class="chip" onclick="addPresetTag('restrictions','Halal')">Halal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Ingredients at Home -->
+        <div class="onboarding-step" data-step="4">
+          <h3 style="margin-bottom:20px">Ingredients Available at Home</h3>
+          <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:16px">Help us suggest meals with what you already have. Press Enter to add.</p>
+          <div class="form-group">
+            <div class="tag-input-container" id="ingredientsContainer">
+              <input type="text" id="ingredientsInput" placeholder="e.g. Rice, Dal, Eggs, Chicken...">
+            </div>
+            <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+              <span class="chip" onclick="addPresetTag('ingredients','Rice')">Rice</span>
+              <span class="chip" onclick="addPresetTag('ingredients','Dal')">Dal</span>
+              <span class="chip" onclick="addPresetTag('ingredients','Eggs')">Eggs</span>
+              <span class="chip" onclick="addPresetTag('ingredients','Chicken')">Chicken</span>
+              <span class="chip" onclick="addPresetTag('ingredients','Milk')">Milk</span>
+              <span class="chip" onclick="addPresetTag('ingredients','Oats')">Oats</span>
+              <span class="chip" onclick="addPresetTag('ingredients','Vegetables')">Vegetables</span>
+              <span class="chip" onclick="addPresetTag('ingredients','Paneer')">Paneer</span>
+              <span class="chip" onclick="addPresetTag('ingredients','Curd')">Curd</span>
+              <span class="chip" onclick="addPresetTag('ingredients','Fruits')">Fruits</span>
+              <span class="chip" onclick="addPresetTag('ingredients','Bread')">Bread</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error display -->
+        <div id="stepError" class="form-message" style="margin-top:16px"></div>
+
+        <!-- Navigation buttons -->
+        <div class="onboarding-nav">
+          <button class="btn btn-ghost" id="prevBtn" onclick="prevStep()" style="display:none">Back</button>
+          <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script>
+    let currentStep = 1;
+    const totalSteps = 4;
+    const tagData = { allergies: [], restrictions: [], ingredients: [] };
+
+    // Check if profile already exists (editing)
+    const existingProfile = Storage.getProfile();
+    if (existingProfile) {
+      document.getElementById('ob-name').value = existingProfile.name || '';
+      document.getElementById('ob-age').value = existingProfile.age || '';
+      document.getElementById('ob-gender').value = existingProfile.gender || '';
+      document.getElementById('ob-height').value = existingProfile.height || '';
+      document.getElementById('ob-weight').value = existingProfile.weight || '';
+      document.getElementById('ob-activity').value = existingProfile.activityLevel || 'moderate';
+      document.getElementById('ob-goal').value = existingProfile.goal || 'maintenance';
+      document.getElementById('ob-food').value = existingProfile.foodPreference || 'non-veg';
+      tagData.allergies = existingProfile.allergies || [];
+      tagData.restrictions = existingProfile.dietaryRestrictions || [];
+      tagData.ingredients = existingProfile.ingredientsAtHome || [];
+    }
+
+    function renderTags(type) {
+      const container = document.getElementById(type + 'Container');
+      const input = container.querySelector('input');
+      // Remove existing tags
+      container.querySelectorAll('.tag').forEach(t => t.remove());
+      // Add tags before input
+      tagData[type].forEach((tag, i) => {
+        const el = document.createElement('span');
+        el.className = 'tag';
+        el.innerHTML = `${tag} <span class="tag-remove" onclick="removeTag('${type}',${i})">&times;</span>`;
+        container.insertBefore(el, input);
+      });
+    }
+
+    function addTag(type, value) {
+      value = value.trim();
+      if (!value || tagData[type].includes(value)) return;
+      tagData[type].push(value);
+      renderTags(type);
+    }
+
+    function removeTag(type, index) {
+      tagData[type].splice(index, 1);
+      renderTags(type);
+    }
+
+    function addPresetTag(type, value) {
+      addTag(type, value);
+    }
+
+    // Setup tag input listeners
+    ['allergies', 'restrictions', 'ingredients'].forEach(type => {
+      const input = document.getElementById(type + 'Input');
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addTag(type, input.value);
+          input.value = '';
+        }
+      });
+      renderTags(type);
+    });
+
+    function updateProgress() {
+      const pct = (currentStep / totalSteps) * 100;
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.querySelectorAll('.step-dot').forEach(dot => {
+        const s = parseInt(dot.dataset.step);
+        dot.classList.toggle('active', s === currentStep);
+        dot.classList.toggle('done', s < currentStep);
+      });
+      document.querySelectorAll('.onboarding-step').forEach(step => {
+        step.classList.toggle('active', parseInt(step.dataset.step) === currentStep);
+      });
+      document.getElementById('prevBtn').style.display = currentStep === 1 ? 'none' : '';
+      document.getElementById('nextBtn').textContent = currentStep === totalSteps ? 'Complete Setup' : 'Continue';
+    }
+
+    function validateStep() {
+      const errEl = document.getElementById('stepError');
+      errEl.className = 'form-message';
+      errEl.textContent = '';
+
+      if (currentStep === 1) {
+        const name = document.getElementById('ob-name').value.trim();
+        const age = document.getElementById('ob-age').value;
+        const gender = document.getElementById('ob-gender').value;
+        const height = document.getElementById('ob-height').value;
+        const weight = document.getElementById('ob-weight').value;
+
+        if (!name || name.length < 2) { errEl.textContent = 'Please enter your name'; errEl.className = 'form-message error'; return false; }
+        if (!age || age < 10 || age > 120) { errEl.textContent = 'Please enter a valid age (10-120)'; errEl.className = 'form-message error'; return false; }
+        if (!gender) { errEl.textContent = 'Please select your gender'; errEl.className = 'form-message error'; return false; }
+        if (!height || height < 100 || height > 250) { errEl.textContent = 'Please enter a valid height in cm (100-250)'; errEl.className = 'form-message error'; return false; }
+        if (!weight || weight < 20 || weight > 300) { errEl.textContent = 'Please enter a valid weight in kg (20-300)'; errEl.className = 'form-message error'; return false; }
+      }
+      return true;
+    }
+
+    function nextStep() {
+      if (!validateStep()) return;
+
+      if (currentStep === totalSteps) {
+        saveProfile();
+        return;
+      }
+
+      currentStep++;
+      updateProgress();
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        updateProgress();
+      }
+    }
+
+    function saveProfile() {
+      const profile = {
+        name: document.getElementById('ob-name').value.trim(),
+        age: parseInt(document.getElementById('ob-age').value),
+        gender: document.getElementById('ob-gender').value,
+        height: parseFloat(document.getElementById('ob-height').value),
+        weight: parseFloat(document.getElementById('ob-weight').value),
+        activityLevel: document.getElementById('ob-activity').value,
+        goal: document.getElementById('ob-goal').value,
+        foodPreference: document.getElementById('ob-food').value,
+        allergies: tagData.allergies,
+        dietaryRestrictions: tagData.restrictions,
+        ingredientsAtHome: tagData.ingredients
+      };
+
+      Storage.saveProfile(profile);
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+
+</body>
+</html>
+

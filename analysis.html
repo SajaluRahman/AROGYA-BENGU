@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Analysis – Arogya</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo"><a href="dashboard.html" class="logo"><svg viewBox="0 0 32 32" width="28" height="28" fill="none"><circle cx="16" cy="16" r="14" stroke="#991B1B" stroke-width="2.5"/><path d="M16 8v8l5 5" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="3" fill="#991B1B"/></svg> Arogya</a></div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Dashboard</a>
+        <a href="chat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> AI Health Chat</a>
+        <a href="meals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Meal Planner</a>
+        <a href="analysis.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Health Analysis</a>
+        <a href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user"><div class="sidebar-avatar" id="sidebarAvatar">A</div><div class="sidebar-user-info"><div class="name" id="sidebarName">User</div><div class="email" id="sidebarEmail">Personal Health Guide</div></div></div>
+      </div>
+    </aside>
+
+    <!-- Mobile bottom bar -->
+    <div class="bottom-bar"><nav class="bottom-bar-nav">
+      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Home</a>
+      <a href="chat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Chat</a>
+      <a href="meals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>Meals</a>
+      <a href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
+    </nav></div>
+
+    <main class="main-content">
+      <div class="page-header fade-in">
+        <h1>Health Analysis</h1>
+        <p>Understand your health indicators with plain-language explanations</p>
+      </div>
+
+      <div class="analysis-grid" id="analysisGrid">
+        <!-- Filled by JS -->
+      </div>
+
+      <div class="card fade-in mt-6" style="max-width:700px">
+        <h3 style="margin-bottom:12px">Important Note</h3>
+        <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7">
+          These calculations are estimates based on standard formulas. They provide a general overview of your health status but don't account for individual factors like body composition, medical conditions, or genetics.
+          <br><br>
+          <strong>BMI</strong> is a screening tool, not a diagnostic measure. Athletes or people with high muscle mass may have a higher BMI but be perfectly healthy.
+          <br><br>
+          For a comprehensive health assessment, please consult a healthcare professional or registered dietitian.
+        </p>
+      </div>
+
+      <p style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:40px;font-style:italic">
+        Arogya provides general health education, not medical advice.
+      </p>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/calculations.js"></script>
+  <script>
+    const profile = Storage.requireProfile();
+    if (!profile) throw new Error('Profile required');
+
+    document.getElementById('sidebarName').textContent = profile.name;
+    document.getElementById('sidebarEmail').textContent = 'Personal Health Guide';
+    document.getElementById('sidebarAvatar').textContent = profile.name.charAt(0).toUpperCase();
+
+    const stats = HealthCalc.computeAll(profile);
+    const grid = document.getElementById('analysisGrid');
+
+    if (stats) {
+      const actLabel = HealthCalc.activityFactors[profile.activityLevel]?.label || profile.activityLevel;
+      const goalLabel = profile.goal === 'weight_loss' ? 'Weight Loss' : profile.goal === 'muscle_gain' ? 'Muscle Gain' : 'Maintenance';
+      const minCal = profile.gender === 'female' ? '1,200' : '1,500';
+
+      grid.innerHTML = `
+        <div class="card analysis-card fade-in">
+          <h3>Body Mass Index (BMI)</h3>
+          <div class="analysis-value">${stats.bmi}</div>
+          <span class="stat-category ${stats.bmiCategory.class}" style="margin-bottom:16px">${stats.bmiCategory.label}</span>
+          <div class="bmi-gauge" style="margin-bottom:16px"><div class="marker" style="left:${stats.bmiGaugePos}%"></div></div>
+          <div class="analysis-desc">
+            <p><strong>What is BMI?</strong> Body Mass Index is a simple calculation using your height and weight: <em>BMI = weight(kg) ÷ height(m)²</em></p>
+            <p style="margin-top:8px"><strong>WHO Categories:</strong></p>
+            <ul>
+              <li>Underweight: below 18.5</li>
+              <li>Normal weight: 18.5 – 24.9</li>
+              <li>Overweight: 25.0 – 29.9</li>
+              <li>Obese: 30.0 and above</li>
+            </ul>
+            <p style="margin-top:8px"><strong>Asian Cutoffs:</strong> ${stats.bmiCategoryAsian.label} (overweight at 23+, obese at 27.5+)</p>
+            <p style="margin-top:8px"><strong>What it means:</strong> BMI is a screening indicator, not a diagnostic tool. It doesn't distinguish between muscle and fat, so an athletic person might have a high BMI but be perfectly healthy. Use it as one of many health indicators.</p>
+          </div>
+        </div>
+
+        <div class="card analysis-card fade-in fade-in-delay-1">
+          <h3>Basal Metabolic Rate (BMR)</h3>
+          <div class="analysis-value">${stats.bmr} <span style="font-size:0.9rem;font-weight:500">kcal/day</span></div>
+          <div class="analysis-desc">
+            <p><strong>What is BMR?</strong> Your Basal Metabolic Rate is the number of calories your body needs to perform basic life-sustaining functions — like breathing, circulating blood, and regulating body temperature — while at complete rest.</p>
+            <p style="margin-top:8px"><strong>How it's calculated:</strong> Using the Mifflin-St Jeor equation, which is considered the most accurate for most people:</p>
+            <ul>
+              <li>Men: 10 × weight(kg) + 6.25 × height(cm) – 5 × age + 5</li>
+              <li>Women: 10 × weight(kg) + 6.25 × height(cm) – 5 × age – 161</li>
+            </ul>
+            <p style="margin-top:8px"><strong>What it means:</strong> Even if you stayed in bed all day, your body would burn about ${stats.bmr} calories. This is the minimum your body needs — never eat below your BMR for extended periods.</p>
+          </div>
+        </div>
+
+        <div class="card analysis-card fade-in fade-in-delay-2">
+          <h3>Total Daily Energy Expenditure (TDEE)</h3>
+          <div class="analysis-value">${stats.tdee} <span style="font-size:0.9rem;font-weight:500">kcal/day</span></div>
+          <div class="analysis-desc">
+            <p><strong>What is TDEE?</strong> Your Total Daily Energy Expenditure is an estimate of how many calories you burn per day, including all activities.</p>
+            <p style="margin-top:8px"><strong>How it's calculated:</strong> TDEE = BMR × Activity Factor</p>
+            <p style="margin-top:4px">Your activity level: <strong>${actLabel}</strong></p>
+            <p style="margin-top:8px"><strong>What it means:</strong> To maintain your current weight, you should eat approximately ${stats.tdee} calories per day. This number changes with your activity level — more active means higher TDEE.</p>
+          </div>
+        </div>
+
+        <div class="card analysis-card fade-in fade-in-delay-3">
+          <h3>Goal Calorie Target</h3>
+          <div class="analysis-value">${stats.goalCalories} <span style="font-size:0.9rem;font-weight:500">kcal/day</span></div>
+          <div style="margin-bottom:12px"><span class="tag">${goalLabel}</span></div>
+          <div class="analysis-desc">
+            <p><strong>How it's calculated:</strong></p>
+            <ul>
+              <li><strong>Weight loss:</strong> TDEE minus 400–500 kcal (safe deficit for 0.25–0.5 kg/week loss), never below ${minCal} kcal/day</li>
+              <li><strong>Muscle gain:</strong> TDEE plus 250–300 kcal (moderate surplus)</li>
+              <li><strong>Maintenance:</strong> Equal to your TDEE</li>
+            </ul>
+            <p style="margin-top:8px"><strong>What it means:</strong> Eating around ${stats.goalCalories} calories per day should help you achieve your ${goalLabel.toLowerCase()} goal at a safe, sustainable pace.</p>
+          </div>
+        </div>
+
+        <div class="card analysis-card fade-in fade-in-delay-3">
+          <h3>Healthy Weight Range</h3>
+          <div class="analysis-value">${stats.healthyWeight.min} – ${stats.healthyWeight.max} <span style="font-size:0.9rem;font-weight:500">kg</span></div>
+          <div class="analysis-desc">
+            <p><strong>How it's calculated:</strong> Based on a BMI range of 18.5–24.9 at your height of ${profile.height} cm.</p>
+            <p style="margin-top:8px"><strong>Your current weight:</strong> ${profile.weight} kg</p>
+            <p style="margin-top:8px"><strong>What it means:</strong> ${
+              profile.weight < stats.healthyWeight.min
+                ? `You are currently ${(stats.healthyWeight.min - profile.weight).toFixed(1)} kg below the healthy range. Focus on nutritious, calorie-dense foods and consult a healthcare professional.`
+                : profile.weight > stats.healthyWeight.max
+                ? `You are currently ${(profile.weight - stats.healthyWeight.max).toFixed(1)} kg above the healthy range. A gradual, safe approach to weight management can help you reach a healthier weight.`
+                : 'Your current weight is within the healthy range. Keep maintaining your balanced lifestyle!'
+            }</p>
+          </div>
+        </div>
+
+        <div class="card analysis-card fade-in fade-in-delay-4">
+          <h3>Daily Water Intake</h3>
+          <div class="analysis-value">${stats.waterIntake.liters} <span style="font-size:0.9rem;font-weight:500">liters/day</span></div>
+          <div style="margin-bottom:8px;font-size:0.88rem;color:var(--text-secondary)">≈ ${stats.waterIntake.glasses} glasses (250 ml each)</div>
+          <div class="analysis-desc">
+            <p><strong>How it's calculated:</strong> Approximately 35 ml per kg of body weight.</p>
+            <p style="margin-top:8px"><strong>What it means:</strong> Proper hydration supports digestion, nutrient absorption, skin health, energy levels, and body temperature regulation. Your needs may increase with exercise, hot weather, or illness.</p>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
+

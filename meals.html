@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner – Arogya</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo"><a href="dashboard.html" class="logo"><svg viewBox="0 0 32 32" width="28" height="28" fill="none"><circle cx="16" cy="16" r="14" stroke="#991B1B" stroke-width="2.5"/><path d="M16 8v8l5 5" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="3" fill="#991B1B"/></svg> Arogya</a></div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Dashboard</a>
+        <a href="chat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> AI Health Chat</a>
+        <a href="meals.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Meal Planner</a>
+        <a href="analysis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Health Analysis</a>
+        <a href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user"><div class="sidebar-avatar" id="sidebarAvatar">A</div><div class="sidebar-user-info"><div class="name" id="sidebarName">User</div><div class="email" id="sidebarEmail">Personal Health Guide</div></div></div>
+      </div>
+    </aside>
+
+    <!-- Mobile bottom bar -->
+    <div class="bottom-bar"><nav class="bottom-bar-nav">
+      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Home</a>
+      <a href="chat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Chat</a>
+      <a href="meals.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>Meals</a>
+      <a href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
+    </nav></div>
+
+    <main class="main-content">
+      <div class="page-header fade-in">
+        <h1>Meal Planner</h1>
+        <p>Generate personalized meal plans based on your goals and preferences</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="card fade-in mb-6" style="padding:20px 24px">
+        <div class="meals-filters">
+          <div class="form-group">
+            <label class="form-label">Goal</label>
+            <select id="filterGoal" class="form-select">
+              <option value="weight_loss">Weight Loss</option>
+              <option value="maintenance">Maintenance</option>
+              <option value="muscle_gain">Muscle Gain</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Food Preference</label>
+            <select id="filterFood" class="form-select">
+              <option value="veg">Vegetarian</option>
+              <option value="non-veg">Non-Vegetarian</option>
+              <option value="eggetarian">Eggetarian</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex;gap:8px;align-self:flex-end">
+            <button class="btn btn-primary" onclick="generatePlan()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Generate Plan
+            </button>
+            <button class="btn btn-outline" onclick="regeneratePlan()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+              Regenerate
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Summary -->
+      <div class="card fade-in mb-6" id="daySummary" style="display:none;padding:16px 24px">
+        <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+          <span style="font-weight:600;font-size:0.9rem">Daily Total:</span>
+          <span class="macro-badge cal" id="totalCal">0 kcal</span>
+          <span class="macro-badge prot" id="totalProt">0g protein</span>
+          <span class="macro-badge carb" id="totalCarb">0g carbs</span>
+          <span class="macro-badge fat" id="totalFat">0g fat</span>
+        </div>
+      </div>
+
+      <!-- Meal Cards -->
+      <div class="meal-plan-grid" id="mealPlanGrid">
+        <div class="card" style="text-align:center;padding:48px;grid-column:1/-1">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" style="margin:0 auto 16px"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          <p style="color:var(--text-muted)">Click "Generate Plan" to create your personalized meal plan</p>
+        </div>
+      </div>
+
+      <p style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:40px;font-style:italic">
+        Meal suggestions are for general reference. Consult a registered dietitian for personalized nutrition advice.
+      </p>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/meals-data.js"></script>
+  <script>
+    const profile = Storage.requireProfile();
+    if (!profile) throw new Error('Profile required');
+    document.getElementById('sidebarName').textContent = profile.name;
+    document.getElementById('sidebarEmail').textContent = 'Personal Health Guide';
+    document.getElementById('sidebarAvatar').textContent = profile.name.charAt(0).toUpperCase();
+
+    // Set filters from profile
+    if (profile) {
+      document.getElementById('filterGoal').value = profile.goal || 'maintenance';
+      document.getElementById('filterFood').value = profile.foodPreference || 'non-veg';
+    }
+
+    function getFilterOptions() {
+      return {
+        goal: document.getElementById('filterGoal').value,
+        foodPreference: document.getElementById('filterFood').value,
+        allergies: profile?.allergies || []
+      };
+    }
+
+    function generatePlan() {
+      const options = getFilterOptions();
+      const plan = MealsData.generateDailyPlan(options);
+      Storage.saveMealPlan({ daily: plan, generated: new Date().toISOString() });
+      renderDailyPlan(plan);
+    }
+
+    function regeneratePlan() {
+      generatePlan();
+    }
+
+    function renderDailyPlan(plan) {
+      const grid = document.getElementById('mealPlanGrid');
+      const summary = document.getElementById('daySummary');
+
+      if (!plan) {
+        grid.innerHTML = '<p class="text-muted text-center" style="grid-column:1/-1">No plan available</p>';
+        summary.style.display = 'none';
+        return;
+      }
+
+      const types = [
+        { key: 'breakfast', label: 'Breakfast', color: 'var(--peach)' },
+        { key: 'lunch',     label: 'Lunch',     color: 'var(--mint)' },
+        { key: 'snack',     label: 'Snack',     color: 'var(--sky)' },
+        { key: 'dinner',    label: 'Dinner',    color: 'var(--primary-light)' }
+      ];
+
+      grid.innerHTML = types.map(t => {
+        const meal = plan[t.key];
+        if (!meal) return '';
+        return `<div class="card card-lift meal-plan-card fade-in">
+          <div class="meal-type">${t.label}</div>
+          <h3>${meal.name}</h3>
+          <p class="meal-desc">${meal.desc}</p>
+          <div class="macro-badges">
+            <span class="macro-badge cal">${meal.cal} kcal</span>
+            <span class="macro-badge prot">${meal.protein}g protein</span>
+            <span class="macro-badge carb">${meal.carbs}g carbs</span>
+            <span class="macro-badge fat">${meal.fat}g fat</span>
+          </div>
+          ${meal.category !== 'veg' ? `<div style="margin-top:8px"><span class="tag tag-peach">${meal.category === 'eggetarian' ? 'Egg' : 'Non-veg'}</span></div>` : '<div style="margin-top:8px"><span class="tag tag-mint">Veg</span></div>'}
+        </div>`;
+      }).join('');
+
+      // Show summary
+      const macros = MealsData.getDayMacros(plan);
+      summary.style.display = 'block';
+      document.getElementById('totalCal').textContent = macros.cal + ' kcal';
+      document.getElementById('totalProt').textContent = macros.protein + 'g protein';
+      document.getElementById('totalCarb').textContent = macros.carbs + 'g carbs';
+      document.getElementById('totalFat').textContent = macros.fat + 'g fat';
+    }
+
+    // Auto-generate a plan on load
+    generatePlan();
+  </script>
+
+</body>
+</html>
+
