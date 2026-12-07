@@ -4,11 +4,7 @@
    ============================================================ */
 
 const Storage = (() => {
-  // Replace with your live Render URL after deploying backend/ (e.g. 'https://arogya-api.onrender.com/api')
-  const RENDER_API_URL = 'https://your-arogya-backend.onrender.com/api';
-  const isLocal = typeof window !== 'undefined' && window.location &&
-    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:');
-  const API_BASE = isLocal ? 'http://localhost:5000/api' : RENDER_API_URL;
+  const API_BASE = 'https://arogya-c7sm.onrender.com/api';
 
   // In-memory cache for the current page session (populated from MongoDB)
   let _cache = {
