@@ -62,15 +62,16 @@
   <script src="js/storage.js"></script>
   <script src="js/calculations.js"></script>
   <script>
-    const profile = Storage.requireProfile();
-    if (!profile) throw new Error('Profile required');
+    (async () => {
+      const profile = await Storage.requireProfile();
+      if (!profile) return;
 
-    document.getElementById('sidebarName').textContent = profile.name;
-    document.getElementById('sidebarEmail').textContent = 'Personal Health Guide';
-    document.getElementById('sidebarAvatar').textContent = profile.name.charAt(0).toUpperCase();
+      document.getElementById('sidebarName').textContent = profile.name;
+      document.getElementById('sidebarEmail').textContent = 'Personal Health Guide';
+      document.getElementById('sidebarAvatar').textContent = profile.name.charAt(0).toUpperCase();
 
-    const stats = HealthCalc.computeAll(profile);
-    const grid = document.getElementById('analysisGrid');
+      const stats = HealthCalc.computeAll(profile);
+      const grid = document.getElementById('analysisGrid');
 
     if (stats) {
       const actLabel = HealthCalc.activityFactors[profile.activityLevel]?.label || profile.activityLevel;
@@ -163,7 +164,8 @@
           </div>
         </div>
       `;
-    }
+      }
+    })();
   </script>
 
 </body>

@@ -119,103 +119,111 @@
   <script src="js/meals-data.js"></script>
   <script src="js/dashboard.js"></script>
   <script>
-    const profile = Storage.requireProfile();
-    if (!profile) throw new Error('Profile required');
+    let profile = null;
+    let stats = null;
 
-    // --- Sidebar ---
-    document.getElementById('sidebarName').textContent = profile.name;
-    document.getElementById('sidebarEmail').textContent = 'Personal Health Guide';
-    document.getElementById('sidebarAvatar').textContent = profile.name.charAt(0).toUpperCase();
+    (async () => {
+      profile = await Storage.requireProfile();
+      if (!profile) return;
 
-    // --- Greeting ---
-    const hour = new Date().getHours();
-    const timeGreeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-    document.getElementById('greeting').textContent = `${timeGreeting}, ${profile.name}!`;
+      // --- Sidebar ---
+      document.getElementById('sidebarName').textContent = profile.name;
+      document.getElementById('sidebarEmail').textContent = 'Personal Health Guide';
+      document.getElementById('sidebarAvatar').textContent = profile.name.charAt(0).toUpperCase();
 
-    // --- Stats ---
-    const stats = HealthCalc.computeAll(profile);
-    if (stats) {
-      const statGrid = document.getElementById('statGrid');
-      statGrid.innerHTML = `
-        <div class="card stat-card fade-in">
-          <div class="stat-label">BMI</div>
-          <div class="stat-value">${stats.bmi}</div>
-          <span class="stat-category ${stats.bmiCategory.class}">${stats.bmiCategory.label}</span>
-          <div class="bmi-gauge"><div class="marker" style="left:${stats.bmiGaugePos}%"></div></div>
-        </div>
-        <div class="card stat-card fade-in fade-in-delay-1">
-          <div class="stat-label">BMR</div>
-          <div class="stat-value">${stats.bmr}</div>
-          <div class="stat-unit">kcal/day</div>
-        </div>
-        <div class="card stat-card fade-in fade-in-delay-2">
-          <div class="stat-label">Daily Calories (TDEE)</div>
-          <div class="stat-value">${stats.tdee}</div>
-          <div class="stat-unit">kcal/day</div>
-        </div>
-        <div class="card stat-card fade-in fade-in-delay-3">
-          <div class="stat-label">Goal Calories</div>
-          <div class="stat-value">${stats.goalCalories}</div>
-          <div class="stat-unit">kcal/day</div>
-        </div>
-        <div class="card stat-card fade-in fade-in-delay-4">
-          <div class="stat-label">Healthy Weight</div>
-          <div class="stat-value" style="font-size:1.3rem">${stats.healthyWeight.min} – ${stats.healthyWeight.max}</div>
-          <div class="stat-unit">kg</div>
-        </div>
-        <div class="card stat-card fade-in fade-in-delay-5">
-          <div class="stat-label">Water Intake</div>
-          <div class="stat-value">${stats.waterIntake.glasses}</div>
-          <div class="stat-unit">glasses/day (${stats.waterIntake.liters}L)</div>
-        </div>
-      `;
-    }
+      // --- Greeting ---
+      const hour = new Date().getHours();
+      const timeGreeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+      document.getElementById('greeting').textContent = `${timeGreeting}, ${profile.name}!`;
 
-    // --- Meal Plan Summary ---
-    const mealPlan = Storage.getMealPlan();
-    if (mealPlan && mealPlan.daily) {
-      const mp = mealPlan.daily;
-      const summary = document.getElementById('mealPlanSummary');
-      summary.innerHTML = ['breakfast','lunch','snack','dinner'].map(type => {
-        const m = mp[type];
-        if (!m) return '';
-        return `<div class="meal-card"><span class="meal-time">${type}</span><span class="meal-name">${m.name}</span><span class="meal-cal">${m.cal} kcal</span></div>`;
-      }).join('');
-    }
+      // --- Stats ---
+      stats = HealthCalc.computeAll(profile);
+      if (stats) {
+        const statGrid = document.getElementById('statGrid');
+        statGrid.innerHTML = `
+          <div class="card stat-card fade-in">
+            <div class="stat-label">BMI</div>
+            <div class="stat-value">${stats.bmi}</div>
+            <span class="stat-category ${stats.bmiCategory.class}">${stats.bmiCategory.label}</span>
+            <div class="bmi-gauge"><div class="marker" style="left:${stats.bmiGaugePos}%"></div></div>
+          </div>
+          <div class="card stat-card fade-in fade-in-delay-1">
+            <div class="stat-label">BMR</div>
+            <div class="stat-value">${stats.bmr}</div>
+            <div class="stat-unit">kcal/day</div>
+          </div>
+          <div class="card stat-card fade-in fade-in-delay-2">
+            <div class="stat-label">Daily Calories (TDEE)</div>
+            <div class="stat-value">${stats.tdee}</div>
+            <div class="stat-unit">kcal/day</div>
+          </div>
+          <div class="card stat-card fade-in fade-in-delay-3">
+            <div class="stat-label">Goal Calories</div>
+            <div class="stat-value">${stats.goalCalories}</div>
+            <div class="stat-unit">kcal/day</div>
+          </div>
+          <div class="card stat-card fade-in fade-in-delay-4">
+            <div class="stat-label">Healthy Weight</div>
+            <div class="stat-value" style="font-size:1.3rem">${stats.healthyWeight.min} – ${stats.healthyWeight.max}</div>
+            <div class="stat-unit">kg</div>
+          </div>
+          <div class="card stat-card fade-in fade-in-delay-5">
+            <div class="stat-label">Water Intake</div>
+            <div class="stat-value">${stats.waterIntake.glasses}</div>
+            <div class="stat-unit">glasses/day (${stats.waterIntake.liters}L)</div>
+          </div>
+        `;
+      }
 
-    // --- Weight Chart ---
-    const weightHistory = Storage.getWeightHistory();
-    const wcEl = document.getElementById('weightChart');
-    if (weightHistory.length >= 2) {
-      const weights = weightHistory.map(w => w.weight);
-      wcEl.innerHTML = Dashboard.createMiniLineChart(weights);
-    } else {
-      wcEl.innerHTML = '<p class="text-muted" style="font-size:0.85rem">Log at least 2 entries to see your chart.</p>';
-    }
+      // --- Meal Plan Summary ---
+      const mealPlan = Storage.getMealPlan();
+      if (mealPlan && mealPlan.daily) {
+        const mp = mealPlan.daily;
+        const summary = document.getElementById('mealPlanSummary');
+        summary.innerHTML = ['breakfast','lunch','snack','dinner'].map(type => {
+          const m = mp[type];
+          if (!m) return '';
+          return `<div class="meal-card"><span class="meal-time">${type}</span><span class="meal-name">${m.name}</span><span class="meal-cal">${m.cal} kcal</span></div>`;
+        }).join('');
+      }
 
-    function logWeight() {
+      // --- Weight Chart ---
+      const weightHistory = Storage.getWeightHistory();
+      const wcEl = document.getElementById('weightChart');
+      if (weightHistory.length >= 2) {
+        const weights = weightHistory.map(w => w.weight);
+        wcEl.innerHTML = Dashboard.createMiniLineChart(weights);
+      } else {
+        wcEl.innerHTML = '<p class="text-muted" style="font-size:0.85rem">Log at least 2 entries to see your chart.</p>';
+      }
+
+      // --- Health Tip ---
+      document.getElementById('healthTip').textContent = Dashboard.getDailyTip();
+
+      // --- Recent Chat ---
+      const chatHistory = Storage.getChatHistory();
+      if (chatHistory.length > 0) {
+        const last = chatHistory[chatHistory.length - 2];
+        if (last && last.role === 'user') {
+          document.getElementById('recentChat').innerHTML = `<p>"${last.text.substring(0, 80)}${last.text.length > 80 ? '...' : ''}"</p><a href="chat.html" style="font-size:0.82rem">View all chats →</a>`;
+        }
+      }
+    })();
+
+    async function logWeight() {
       const input = document.getElementById('weightInput');
       const val = parseFloat(input.value);
       if (!val || val < 20 || val > 300) { showToast('Please enter a valid weight'); return; }
-      Storage.addWeight({ date: new Date().toISOString().split('T')[0], weight: val });
-      input.value = '';
-      showToast('Weight logged!');
-      // Update chart
-      const wh = Storage.getWeightHistory();
-      if (wh.length >= 2) {
-        document.getElementById('weightChart').innerHTML = Dashboard.createMiniLineChart(wh.map(w => w.weight));
-      }
-    }
-
-    // --- Health Tip ---
-    document.getElementById('healthTip').textContent = Dashboard.getDailyTip();
-
-    // --- Recent Chat ---
-    const chatHistory = Storage.getChatHistory();
-    if (chatHistory.length > 0) {
-      const last = chatHistory[chatHistory.length - 2]; // last user message
-      if (last && last.role === 'user') {
-        document.getElementById('recentChat').innerHTML = `<p>"${last.text.substring(0, 80)}${last.text.length > 80 ? '...' : ''}"</p><a href="chat.html" style="font-size:0.82rem">View all chats →</a>`;
+      try {
+        await Storage.addWeight({ date: new Date().toISOString().split('T')[0], weight: val });
+        input.value = '';
+        showToast('Weight saved to database!');
+        const wh = Storage.getWeightHistory();
+        if (wh.length >= 2) {
+          document.getElementById('weightChart').innerHTML = Dashboard.createMiniLineChart(wh.map(w => w.weight));
+        }
+      } catch (err) {
+        showToast(err.message);
       }
     }
 

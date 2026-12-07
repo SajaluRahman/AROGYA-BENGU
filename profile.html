@@ -128,7 +128,7 @@
             Data &amp; Privacy
           </h3>
           <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:20px">
-            All your data is stored locally on this device in browser <code>localStorage</code>. We never send your personal information to any server.
+            All your health data is stored in your connected <strong>MongoDB</strong> database via the Arogya API — nothing is saved on your device or Chrome profile.
           </p>
           <div class="profile-actions">
             <button class="btn btn-outline" onclick="exportData()">
@@ -153,28 +153,32 @@
 
   <script src="js/storage.js"></script>
   <script>
-    const profile = Storage.requireProfile();
-    if (!profile) throw new Error('Profile required');
+    let profile = null;
+    const tagData = { allergies: [], restrictions: [], ingredients: [] };
 
-    document.getElementById('sidebarName').textContent = profile.name;
-    document.getElementById('sidebarEmail').textContent = 'Personal Health Guide';
-    document.getElementById('sidebarAvatar').textContent = profile.name.charAt(0).toUpperCase();
+    (async () => {
+      profile = await Storage.requireProfile();
+      if (!profile) return;
 
-    // Populate fields
-    document.getElementById('p-name').value = profile.name || '';
-    document.getElementById('p-age').value = profile.age || '';
-    document.getElementById('p-gender').value = profile.gender || 'male';
-    document.getElementById('p-height').value = profile.height || '';
-    document.getElementById('p-weight').value = profile.weight || '';
-    document.getElementById('p-activity').value = profile.activityLevel || 'moderate';
-    document.getElementById('p-goal').value = profile.goal || 'maintenance';
-    document.getElementById('p-food').value = profile.foodPreference || 'non-veg';
+      document.getElementById('sidebarName').textContent = profile.name;
+      document.getElementById('sidebarEmail').textContent = 'Personal Health Guide';
+      document.getElementById('sidebarAvatar').textContent = profile.name.charAt(0).toUpperCase();
 
-    const tagData = {
-      allergies: [...(profile.allergies || [])],
-      restrictions: [...(profile.dietaryRestrictions || [])],
-      ingredients: [...(profile.ingredientsAtHome || [])]
-    };
+      // Populate fields
+      document.getElementById('p-name').value = profile.name || '';
+      document.getElementById('p-age').value = profile.age || '';
+      document.getElementById('p-gender').value = profile.gender || 'male';
+      document.getElementById('p-height').value = profile.height || '';
+      document.getElementById('p-weight').value = profile.weight || '';
+      document.getElementById('p-activity').value = profile.activityLevel || 'moderate';
+      document.getElementById('p-goal').value = profile.goal || 'maintenance';
+      document.getElementById('p-food').value = profile.foodPreference || 'non-veg';
+
+      tagData.allergies = [...(profile.allergies || [])];
+      tagData.restrictions = [...(profile.dietaryRestrictions || [])];
+      tagData.ingredients = [...(profile.ingredientsAtHome || [])];
+      ['allergies', 'restrictions', 'ingredients'].forEach(renderTags);
+    })();
 
     function renderTags(type) {
       const container = document.getElementById(type + 'Container');
@@ -216,7 +220,7 @@
       setTimeout(() => toast.classList.remove('show'), 3000);
     }
 
-    function saveHealthProfile() {
+    async function saveHealthProfile() {
       const msgEl = document.getElementById('profileMsg');
       const name = document.getElementById('p-name').value.trim();
       const age = parseInt(document.getElementById('p-age').value);
@@ -244,12 +248,18 @@
         ingredientsAtHome: tagData.ingredients
       };
 
-      Storage.saveProfile(updated);
-      document.getElementById('sidebarName').textContent = name;
-      document.getElementById('sidebarAvatar').textContent = name.charAt(0).toUpperCase();
-      msgEl.textContent = 'Health profile updated successfully!';
-      msgEl.className = 'form-message success';
-      showToast('Profile saved!');
+      try {
+        await Storage.saveProfile(updated);
+        profile = updated;
+        document.getElementById('sidebarName').textContent = name;
+        document.getElementById('sidebarAvatar').textContent = name.charAt(0).toUpperCase();
+        msgEl.textContent = 'Health profile updated in MongoDB!';
+        msgEl.className = 'form-message success';
+        showToast('Profile saved to database!');
+      } catch (err) {
+        msgEl.textContent = err.message;
+        msgEl.className = 'form-message error';
+      }
     }
 
     function exportData() {
@@ -264,10 +274,14 @@
       showToast('Data exported!');
     }
 
-    function confirmDelete() {
-      if (confirm('Are you sure you want to delete your account and all health data? This cannot be undone.')) {
-        Storage.deleteAccount();
-        window.location.href = 'index.html';
+    async function confirmDelete() {
+      if (confirm('Are you sure you want to delete all health data from the database? This cannot be undone.')) {
+        try {
+          await Storage.deleteAccount();
+          window.location.href = 'index.html';
+        } catch (err) {
+          showToast(err.message);
+        }
       }
     }
   </script>

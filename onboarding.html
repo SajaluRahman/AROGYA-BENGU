@@ -171,21 +171,25 @@
     const totalSteps = 4;
     const tagData = { allergies: [], restrictions: [], ingredients: [] };
 
-    // Check if profile already exists (editing)
-    const existingProfile = Storage.getProfile();
-    if (existingProfile) {
-      document.getElementById('ob-name').value = existingProfile.name || '';
-      document.getElementById('ob-age').value = existingProfile.age || '';
-      document.getElementById('ob-gender').value = existingProfile.gender || '';
-      document.getElementById('ob-height').value = existingProfile.height || '';
-      document.getElementById('ob-weight').value = existingProfile.weight || '';
-      document.getElementById('ob-activity').value = existingProfile.activityLevel || 'moderate';
-      document.getElementById('ob-goal').value = existingProfile.goal || 'maintenance';
-      document.getElementById('ob-food').value = existingProfile.foodPreference || 'non-veg';
-      tagData.allergies = existingProfile.allergies || [];
-      tagData.restrictions = existingProfile.dietaryRestrictions || [];
-      tagData.ingredients = existingProfile.ingredientsAtHome || [];
-    }
+    // Check if profile already exists in MongoDB (editing)
+    (async () => {
+      await Storage.init();
+      const existingProfile = Storage.getProfile();
+      if (existingProfile) {
+        document.getElementById('ob-name').value = existingProfile.name || '';
+        document.getElementById('ob-age').value = existingProfile.age || '';
+        document.getElementById('ob-gender').value = existingProfile.gender || '';
+        document.getElementById('ob-height').value = existingProfile.height || '';
+        document.getElementById('ob-weight').value = existingProfile.weight || '';
+        document.getElementById('ob-activity').value = existingProfile.activityLevel || 'moderate';
+        document.getElementById('ob-goal').value = existingProfile.goal || 'maintenance';
+        document.getElementById('ob-food').value = existingProfile.foodPreference || 'non-veg';
+        tagData.allergies = existingProfile.allergies || [];
+        tagData.restrictions = existingProfile.dietaryRestrictions || [];
+        tagData.ingredients = existingProfile.ingredientsAtHome || [];
+        ['allergies', 'restrictions', 'ingredients'].forEach(renderTags);
+      }
+    })();
 
     function renderTags(type) {
       const container = document.getElementById(type + 'Container');
@@ -285,7 +289,7 @@
       }
     }
 
-    function saveProfile() {
+    async function saveProfile() {
       const profile = {
         name: document.getElementById('ob-name').value.trim(),
         age: parseInt(document.getElementById('ob-age').value),
@@ -300,8 +304,14 @@
         ingredientsAtHome: tagData.ingredients
       };
 
-      Storage.saveProfile(profile);
-      window.location.href = 'dashboard.html';
+      try {
+        await Storage.saveProfile(profile);
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        const errEl = document.getElementById('stepError');
+        errEl.textContent = err.message;
+        errEl.className = 'form-message error';
+      }
     }
   </script>
 

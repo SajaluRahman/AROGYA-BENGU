@@ -84,16 +84,13 @@
     const testCases = [
       {
         id: 'TC-01',
-        name: 'LocalStorage Profile Persistence',
-        input: 'Save & read profile in localStorage',
-        expected: 'Saved profile matches retrieved profile',
+        name: 'Database Storage Export Structure',
+        input: 'Storage.exportAll()',
+        expected: 'Returns object with profile, chat, weight, mealPlan keys',
         run: () => {
-          const prev = Storage.getProfile();
-          const sample = { name: 'TestUser', age: 25, gender: 'female', height: 165, weight: 60 };
-          Storage.saveProfile(sample);
-          const loaded = Storage.getProfile();
-          if (prev) Storage.saveProfile(prev); else Storage.clearProfile();
-          return { pass: !!(loaded && loaded.name === 'TestUser' && loaded.weight === 60), actual: loaded ? loaded.name : 'null' };
+          const data = Storage.exportAll();
+          const pass = data && 'profile' in data && Array.isArray(data.chat) && Array.isArray(data.weight) && 'mealPlan' in data;
+          return { pass, actual: pass ? 'Valid DB export structure' : 'invalid' };
         }
       },
       {

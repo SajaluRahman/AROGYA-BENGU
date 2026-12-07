@@ -1,69 +1,121 @@
 /* ============================================================
-   storage.js – Centralized localStorage abstraction for Arogya
+   storage.js – MongoDB REST API storage for Arogya
+   No localStorage or device storage is used.
    ============================================================ */
 
 const Storage = (() => {
-  /* ---------- Helpers ---------- */
-  const _get = (key) => {
-    try {
-      const val = localStorage.getItem(key);
-      return val ? JSON.parse(val) : null;
-    } catch { return null; }
+  // Replace with your live Render URL after deploying backend/ (e.g. 'https://arogya-api.onrender.com/api')
+  const RENDER_API_URL = 'https://your-arogya-backend.onrender.com/api';
+  const isLocal = typeof window !== 'undefined' && window.location &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:');
+  const API_BASE = isLocal ? 'http://localhost:5000/api' : RENDER_API_URL;
+
+  // In-memory cache for the current page session (populated from MongoDB)
+  let _cache = {
+    profile: null,
+    weightHistory: [],
+    chatHistory: [],
+    mealPlan: null
   };
-  const _set = (key, val) => localStorage.setItem(key, JSON.stringify(val));
-  const _remove = (key) => localStorage.removeItem(key);
 
-  /* ---------- Current User Profile ---------- */
-  const getProfile = () => _get('arogya_profile');
-  const saveProfile = (profile) => _set('arogya_profile', profile);
-  const clearProfile = () => _remove('arogya_profile');
+  const _request = async (method, endpoint, body) => {
+    const res = await fetch(`${API_BASE}${endpoint}`, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: body !== undefined ? JSON.stringify(body) : undefined
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.ok) {
+      throw new Error(json.error || `API request failed (${res.status})`);
+    }
+    return json;
+  };
 
-  const requireProfile = () => {
-    const profile = getProfile();
-    if (!profile) {
+  /* ---------- Load all data from MongoDB ---------- */
+  const init = async () => {
+    try {
+      const json = await _request('GET', '/data');
+      if (json.data) {
+        _cache.profile = json.data.profile || null;
+        _cache.weightHistory = Array.isArray(json.data.weightHistory) ? json.data.weightHistory : [];
+        _cache.chatHistory = Array.isArray(json.data.chatHistory) ? json.data.chatHistory : [];
+        _cache.mealPlan = json.data.mealPlan || null;
+      } else {
+        _cache = { profile: null, weightHistory: [], chatHistory: [], mealPlan: null };
+      }
+      return _cache;
+    } catch (err) {
+      console.error('[Arogya] Failed to load data from MongoDB:', err.message);
+      return _cache;
+    }
+  };
+
+  /* ---------- Profile ---------- */
+  const getProfile = () => _cache.profile;
+
+  const saveProfile = async (profile) => {
+    _cache.profile = profile;
+    await _request('PUT', '/profile', profile);
+  };
+
+  const clearProfile = () => {
+    _cache.profile = null;
+  };
+
+  const requireProfile = async () => {
+    await init();
+    if (!_cache.profile) {
       window.location.href = 'onboarding.html';
       return null;
     }
-    return profile;
+    return _cache.profile;
   };
 
   /* ---------- Chat History ---------- */
-  const getChatHistory = () => _get('arogya_chat') || [];
-  const saveChatHistory = (msgs) => _set('arogya_chat', msgs);
-  const clearChatHistory = () => _remove('arogya_chat');
+  const getChatHistory = () => _cache.chatHistory || [];
+
+  const saveChatHistory = async (msgs) => {
+    _cache.chatHistory = msgs;
+    await _request('PUT', '/chat', { messages: msgs });
+  };
+
+  const clearChatHistory = async () => {
+    _cache.chatHistory = [];
+    await _request('DELETE', '/chat');
+  };
 
   /* ---------- Weight History ---------- */
-  const getWeightHistory = () => _get('arogya_weight') || [];
-  const addWeight = (entry) => {
-    const history = getWeightHistory();
-    history.push(entry);
-    _set('arogya_weight', history);
+  const getWeightHistory = () => _cache.weightHistory || [];
+
+  const addWeight = async (entry) => {
+    _cache.weightHistory.push(entry);
+    await _request('POST', '/weight', entry);
   };
 
   /* ---------- Meal Plan ---------- */
-  const getMealPlan = () => _get('arogya_meal_plan');
-  const saveMealPlan = (plan) => _set('arogya_meal_plan', plan);
+  const getMealPlan = () => _cache.mealPlan;
+
+  const saveMealPlan = async (plan) => {
+    _cache.mealPlan = plan;
+    await _request('PUT', '/meals', plan);
+  };
 
   /* ---------- Export / Delete ---------- */
-  const exportAll = () => {
-    return {
-      profile: getProfile(),
-      chat: getChatHistory(),
-      weight: getWeightHistory(),
-      mealPlan: getMealPlan(),
-      exportedAt: new Date().toISOString()
-    };
+  const exportAll = () => ({
+    profile: _cache.profile,
+    chat: _cache.chatHistory,
+    weight: _cache.weightHistory,
+    mealPlan: _cache.mealPlan,
+    exportedAt: new Date().toISOString()
+  });
+
+  const deleteAccount = async () => {
+    _cache = { profile: null, weightHistory: [], chatHistory: [], mealPlan: null };
+    await _request('DELETE', '/data');
   };
 
-  const deleteAccount = () => {
-    clearProfile();
-    clearChatHistory();
-    _remove('arogya_weight');
-    _remove('arogya_meal_plan');
-  };
-
-  /* ---------- Public API ---------- */
   return {
+    init,
     getProfile, saveProfile, clearProfile, requireProfile,
     getChatHistory, saveChatHistory, clearChatHistory,
     getWeightHistory, addWeight,
@@ -71,4 +123,3 @@ const Storage = (() => {
     exportAll, deleteAccount
   };
 })();
-

@@ -85,15 +85,19 @@
   <script src="js/calculations.js"></script>
   <script src="js/chatbot.js"></script>
   <script>
-    const profile = Storage.requireProfile();
-    if (!profile) throw new Error('Profile required');
-    document.getElementById('sidebarName').textContent = profile.name;
-    document.getElementById('sidebarEmail').textContent = 'Personal Health Guide';
-    document.getElementById('sidebarAvatar').textContent = profile.name.charAt(0).toUpperCase();
-
+    let profile = null;
     const chatMessages = document.getElementById('chatMessages');
     const chatInput = document.getElementById('chatInput');
     const typingIndicator = document.getElementById('typingIndicator');
+
+    (async () => {
+      profile = await Storage.requireProfile();
+      if (!profile) return;
+      document.getElementById('sidebarName').textContent = profile.name;
+      document.getElementById('sidebarEmail').textContent = 'Personal Health Guide';
+      document.getElementById('sidebarAvatar').textContent = profile.name.charAt(0).toUpperCase();
+      loadHistory();
+    })();
 
     // Load history
     function loadHistory() {
@@ -152,7 +156,7 @@
 
       // Simulate delay
       const delay = 800 + Math.random() * 1200;
-      setTimeout(() => {
+      setTimeout(async () => {
         typingIndicator.style.display = 'none';
 
         const response = Chatbot.processMessage(text);
@@ -160,7 +164,7 @@
 
         addBotBubble(botText);
         history.push({ role: 'bot', text: botText, time: Date.now() });
-        Storage.saveChatHistory(history);
+        try { await Storage.saveChatHistory(history); } catch (err) { console.error(err); }
         scrollToBottom();
       }, delay);
     }
@@ -180,14 +184,12 @@
       sendMessage();
     }
 
-    function clearChat() {
+    async function clearChat() {
       if (confirm('Clear all chat history?')) {
-        Storage.clearChatHistory();
+        try { await Storage.clearChatHistory(); } catch (err) { console.error(err); }
         loadHistory();
       }
     }
-
-    loadHistory();
   </script>
 </body>
 </html>
